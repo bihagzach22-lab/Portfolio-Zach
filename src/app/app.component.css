@@ -1,0 +1,28 @@
+/* Project carousel slide animations */
+.projects-grid {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  min-height: 480px;
+  align-items: stretch;
+}
+
+.slide-left {
+  animation: slideOutLeft 0.35s ease forwards;
+}
+
+.slide-right {
+  animation: slideOutRight 0.35s ease forwards;
+}
+
+@keyframes slideOutLeft {
+  0%   { opacity: 1; transform: translateX(0); }
+  50%  { opacity: 0; transform: translateX(-40px); }
+  51%  { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  0%   { opacity: 1; transform: translateX(0); }
+  50%  { opacity: 0; transform: translateX(40px); }
+  51%  { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}

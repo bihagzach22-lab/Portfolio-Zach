@@ -1,0 +1,580 @@
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="nav-wrap">
+  <div class="container" style="height:64px;display:flex;align-items:center;justify-content:space-between">
+
+    <!-- Logo -->
+    <a (click)="scrollTo('#hero')" style="cursor:pointer;display:flex;align-items:center;gap:10px;text-decoration:none">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;font-family:'Space Mono',monospace;flex-shrink:0">Z</div>
+      <span style="font-family:'Space Mono',monospace;font-size:0.875rem;font-weight:700;color:var(--text-1)">zlb<span style="color:var(--accent)">.dev</span></span>
+    </a>
+
+    <!-- Desktop links -->
+    <div style="display:none" class="md-flex">
+      <div style="display:flex;align-items:center;gap:28px">
+        <a *ngFor="let l of navLinks" (click)="scrollTo(l.href)" class="nav-link" [class.active]="isActive(l.href)">{{ l.label }}</a>
+      </div>
+    </div>
+
+    <!-- Right controls -->
+    <div style="display:flex;align-items:center;gap:12px">
+
+      <!-- Theme toggle pill -->
+      <button class="theme-pill" (click)="toggleTheme()" [title]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+        <span class="icon">{{ isDark ? '🌙' : '☀️' }}</span>
+        <div class="theme-pill-track" [class.active]="isDark">
+          <div class="theme-pill-thumb"></div>
+        </div>
+      </button>
+
+      <a href="mailto:bihagzach22@gmail.com" class="btn-ghost hire-btn" style="padding:9px 20px;font-size:0.875rem">Hire Me</a>
+
+      <!-- Hamburger -->
+      <button class="ham-btn" (click)="menuOpen=!menuOpen" style="background:none;border:none;cursor:pointer;color:var(--text-2);padding:4px;display:none">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <ng-container *ngIf="!menuOpen">
+            <line x1="3" y1="6" x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/>
+          </ng-container>
+          <ng-container *ngIf="menuOpen">
+            <line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/>
+          </ng-container>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div *ngIf="menuOpen" style="border-top:1px solid var(--border);background:var(--bg-0);padding:16px 0">
+    <div class="container" style="display:flex;flex-direction:column;gap:16px">
+      <a *ngFor="let l of navLinks" (click)="scrollTo(l.href)" class="nav-link" style="font-size:1rem;padding:4px 0">{{ l.label }}</a>
+      <a href="mailto:bihagzach22@gmail.com" class="btn-ghost" style="text-align:center;margin-top:4px">Hire Me</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="hero" class="hero-section">
+  <div class="hero-fallback"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-mesh"></div>
+
+  <div class="hero-content" style="width:100%;padding-top:64px">
+    <div class="container hero-grid" style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding-top:48px;padding-bottom:48px">
+
+      <!-- Text -->
+      <div class="hero-copy" style="max-width:600px">
+        <div class="hero-badge fade-up" style="animation-delay:.1s;opacity:0;animation-fill-mode:forwards;margin-bottom:24px">
+          <div class="glow-dot"></div>
+          Available for Remote Work · Cebu City, PH
+        </div>
+
+        <h1 class="t-display fade-up" style="color:#fff;animation-delay:.2s;opacity:0;animation-fill-mode:forwards;margin:0 0 8px">
+          Zach Leander<br>
+          <span class="grad">Bihag</span>
+        </h1>
+
+        <p class="fade-up" style="font-family:'Space Mono',monospace;font-size:1.1875rem;color:rgba(255,255,255,0.6);min-height:32px;margin:0 0 20px;animation-delay:.35s;opacity:0;animation-fill-mode:forwards">
+          <span style="color:#818cf8">{{ typedText }}</span><span class="cursor-blink" style="color:var(--accent)">|</span>
+        </p>
+
+        <p class="fade-up" style="font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,0.55);max-width:480px;margin:0 0 36px;animation-delay:.5s;opacity:0;animation-fill-mode:forwards">
+          Junior Software Developer based in Cebu City, Philippines, available for remote opportunities. I build web systems, ERP modules, and database-backed applications using Angular, ASP.NET, and SQL Server.
+        </p>
+
+        <div class="fade-up hero-actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px;animation-delay:.65s;opacity:0;animation-fill-mode:forwards">
+          <button (click)="scrollTo('#projects')" class="btn-grad">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            View Work
+          </button>
+          <button (click)="scrollTo('#contact')" class="btn-ghost" style="color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.2)" onmouseover="this.style.background='rgba(255,255,255,0.08)';this.style.borderColor='rgba(255,255,255,0.4)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(255,255,255,0.2)'">
+            Get In Touch
+          </button>
+          <a href="assets/Resume_Zach.pdf" download class="btn-ghost" style="color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.2)" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='transparent'">
+            ↓ Resume
+          </a>
+        </div>
+
+        <div class="fade-in hero-contact-links" style="display:flex;flex-wrap:wrap;gap:24px;animation-delay:.85s;opacity:0;animation-fill-mode:forwards">
+          <a href="mailto:bihagzach22@gmail.com" style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.4);font-family:'Space Mono',monospace;font-size:0.8125rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='rgba(255,255,255,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            bihagzach22&#64;gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/zach-bihag-2a0166366/" target="_blank" style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.4);font-family:'Space Mono',monospace;font-size:0.8125rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='rgba(255,255,255,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating stat cards (desktop) -->
+      <div style="display:flex;flex-direction:column;gap:14px" class="hero-stats">
+        <div class="stat-card float">
+          <div class="grad" style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:2rem;line-height:1">1+</div>
+          <div style="font-size:0.8125rem;color:rgba(255,255,255,0.5);margin-top:4px">Yrs Exp</div>
+        </div>
+        <div class="stat-card float-2">
+          <div class="grad" style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:2rem;line-height:1">6+</div>
+          <div style="font-size:0.8125rem;color:rgba(255,255,255,0.5);margin-top:4px">Projects</div>
+        </div>
+        <div class="stat-card float-3">
+          <div class="grad" style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.5rem;line-height:1">Remote</div>
+          <div style="font-size:0.8125rem;color:rgba(255,255,255,0.5);margin-top:4px">Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="fade-in scroll-hint" style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.25);animation-delay:1.4s;opacity:0;animation-fill-mode:forwards">
+    <span style="font-family:'Space Mono',monospace;font-size:0.6875rem;letter-spacing:.15em">SCROLL</span>
+    <div style="width:1px;height:36px;background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent)"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+<section id="about" class="section section-alt section-about-bg">
+  <div class="container">
+    <div class="section-header">
+      <p class="t-label" style="margin-bottom:8px">01 · About</p>
+      <h2 class="t-h2">Who I Am</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start" class="about-grid">
+
+      <!-- Avatar + info -->
+      <div>
+        <div style="width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:28px;max-width:280px;border:1px solid var(--border)" class="avatar-box">
+          <img src="assets/MePicture.png" alt="Zach Leander Bihag"
+               style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:10px" class="t-small">
+            <svg width="15" height="15" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Cebu City, Philippines
+          </div>
+          <div style="display:flex;align-items:center;gap:10px" class="t-small">
+            <svg width="15" height="15" fill="var(--accent)" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            bihagzach22&#64;gmail.com
+          </div>
+          <div style="display:flex;align-items:center;gap:10px" class="t-small">
+            <div class="glow-dot" style="flex-shrink:0"></div>
+            Open to Opportunities
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio + skills -->
+      <div>
+        <p class="t-body" style="margin-bottom:18px">
+          I'm <strong style="color:var(--text-1);font-weight:600">Zach Leander A. Bihag</strong>, a Junior Software Developer with a BS in Computer Engineering from Cebu. I build enterprise web systems that solve real, large-scale business problems.
+        </p>
+        <p class="t-body" style="margin-bottom:18px">
+          In my current role, I develop and maintain enterprise ERP platforms by converting legacy desktop systems into modern, responsive web applications while improving report generation, business workflows, and system reliability.
+        </p>
+        <p class="t-body" style="margin-bottom:28px">
+          I care about clean, maintainable code, practical problem-solving, and continuously learning the tools, frameworks, and development practices required by each team or project.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px">
+          <span *ngFor="let t of techTags" class="tag">{{ t }}</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div *ngFor="let s of skills">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+              <span class="t-mono" style="color:var(--text-2)">{{ s.name }}</span>
+              <span class="t-mono" style="color:var(--accent)">{{ s.pct }}%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" [style.width.%]="s.pct"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     EXPERIENCE
+══════════════════════════════════════ -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="t-label" style="margin-bottom:8px">02 · Experience</p>
+      <h2 class="t-h2">Where I've Worked</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="position:relative;padding-left:48px">
+      <div class="tl-bar"></div>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div *ngFor="let e of experiences" style="position:relative">
+          <div style="position:absolute;left:-35px;top:0;display:flex;align-items:flex-start">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="card" style="padding:32px">
+            <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px">
+                  <h3 class="t-h3">{{ e.role }}</h3>
+                  <span *ngIf="e.current" class="tag" style="font-size:0.6875rem">● CURRENT</span>
+                </div>
+                <p style="color:var(--accent-2);font-weight:600;font-size:1rem">{{ e.company }}</p>
+                <p class="t-mono" style="color:var(--text-3);margin-top:3px">{{ e.type }} · {{ e.location }}</p>
+              </div>
+              <span class="tag" style="flex-shrink:0">{{ e.period }}</span>
+            </div>
+            <p class="t-small" style="margin-bottom:18px">{{ e.desc }}</p>
+            <ul style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;list-style:none;padding:0">
+              <li *ngFor="let b of e.bullets" style="display:flex;gap:12px;font-size:0.9375rem;color:var(--text-2);line-height:1.65">
+                <span style="color:var(--accent);flex-shrink:0;margin-top:2px">▹</span>{{ b }}
+              </li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span *ngFor="let s of e.stack" class="tag2">{{ s }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════ -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <p class="t-label" style="margin-bottom:8px">03 · Projects</p>
+      <h2 class="t-h2">Things I've Built</h2>
+      <p class="t-body" style="margin-top:10px;max-width:560px">Filter the work by stack and open the deployed projects directly from the cards.</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="project-filter-row" aria-label="Project filters">
+      <button *ngFor="let f of projectFilters"
+              class="filter-chip"
+              [class.active]="selectedProjectFilter === f.value"
+              (click)="setProjectFilter(f.value)">
+        {{ f.label }}
+      </button>
+    </div>
+
+    <div class="project-carousel-shell" style="display:flex;flex-direction:column;min-height:600px">
+
+    <!-- Nav controls -->
+    <div class="project-carousel-top" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px">
+      <p style="color:var(--text-3);font-size:0.9375rem;font-family:'Space Mono',monospace">
+        Page {{ carouselIndex + 1 }} of {{ totalPages }}
+      </p>
+      <div style="display:flex;gap:10px">
+        <button (click)="prevPage()" [disabled]="carouselIndex === 0"
+                style="width:42px;height:42px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-1);font-size:1.1rem;transition:all 0.2s"
+                [style.opacity]="carouselIndex === 0 ? '0.3' : '1'">
+          ←
+        </button>
+        <button (click)="nextPage()" [disabled]="carouselIndex === totalPages - 1"
+                style="width:42px;height:42px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-1);font-size:1.1rem;transition:all 0.2s"
+                [style.opacity]="carouselIndex === totalPages - 1 ? '0.3' : '1'">
+          →
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;grid-auto-rows:1fr;align-items:stretch" class="projects-grid"
+         [class.slide-left]="isSliding && slideDirection === 'left'"
+         [class.slide-right]="isSliding && slideDirection === 'right'">
+      <div *ngFor="let p of visibleProjects" class="card" style="padding:28px;display:flex;flex-direction:column;height:100%;overflow:hidden">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px">
+          <p class="t-label" style="font-size:0.6875rem">{{ p.label }}</p>
+          <span style="font-size:1.75rem;opacity:.22;color:var(--accent);line-height:1">{{ p.icon }}</span>
+        </div>
+        <h3 class="t-h3" style="margin-bottom:10px">{{ p.name }}</h3>
+        <p class="t-small" style="margin-bottom:14px">{{ p.desc }}</p>
+        <ul *ngIf="p.bullets && p.bullets.length" style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;list-style:none;padding:0">
+          <li *ngFor="let b of p.bullets" style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-2);line-height:1.6">
+            <span style="color:var(--accent-2);flex-shrink:0">▹</span>{{ b }}
+          </li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:auto">
+          <span *ngFor="let s of p.stack" class="tag2">{{ s }}</span>
+        </div>
+        <a *ngIf="p.url" class="card-action" [href]="p.url" target="_blank" rel="noopener noreferrer">
+          View Live Site →
+        </a>
+        <span *ngIf="!p.url" class="card-action static-action">
+          Project Overview
+        </span>
+      </div>
+    </div>
+
+    <div *ngIf="visibleProjects.length === 0" class="card" style="padding:28px;text-align:center;color:var(--text-2)">
+      No projects found for this filter yet.
+    </div>
+
+    <!-- Dot indicators -->
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:28px">
+      <ng-container *ngFor="let p of filteredProjects; let idx = index">
+        <button *ngIf="idx % CARDS_PER_PAGE === 0"
+                (click)="carouselIndex = idx / CARDS_PER_PAGE"
+                style="width:8px;height:8px;border-radius:50%;border:none;cursor:pointer;transition:all 0.25s;padding:0"
+                [style.background]="idx / CARDS_PER_PAGE === carouselIndex ? 'var(--accent)' : 'var(--border)'">
+        </button>
+      </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CV
+══════════════════════════════════════ -->
+<section id="cv" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="t-label" style="margin-bottom:8px">04 · Curriculum Vitae</p>
+      <h2 class="t-h2">Resume</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start" class="cv-grid">
+
+      <!-- Terminal preview -->
+      <div class="cv-terminal">
+        <div class="cv-titlebar">
+          <div style="width:12px;height:12px;border-radius:50%;background:#ff5f57"></div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#febc2e"></div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#28c840"></div>
+          <span class="t-mono" style="color:var(--text-3);margin-left:10px">Resume_Zach.pdf</span>
+        </div>
+        <div class="cv-terminal-body" style="padding:32px;font-family:'Space Mono',monospace">
+          <div style="padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--border)">
+            <h2 style="font-size:1.25rem;font-weight:700;color:var(--text-1);margin:0 0 4px">ZACH LEANDER A. BIHAG</h2>
+            <p class="grad" style="font-size:0.875rem;margin:0 0 10px">Junior Software Developer (Web)</p>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.8125rem;color:var(--text-3)">
+              <span>📧 bihagzach22&#64;gmail.com</span>
+              <span>📍 Cebu City, Philippines</span>
+            </div>
+          </div>
+          <div style="margin-bottom:22px">
+            <p class="t-label" style="margin-bottom:14px;font-size:0.6875rem">Experience</p>
+            <div style="margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                <span style="font-size:0.9375rem;font-weight:600;color:var(--text-1)">Software Engineer — N-PAX Cebu Corporation</span>
+                <span style="font-size:0.8125rem;color:var(--text-3);flex-shrink:0">Aug 2024 – Present</span>
+              </div>
+              <p style="font-size:0.8125rem;color:var(--text-3);margin-top:4px">ERP Development · Angular · ASP.NET · SQL Server · DevExtreme</p>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                <span style="font-size:0.9375rem;font-weight:600;color:var(--text-1)">IT Technician — Mandaue City Hall (MISO)</span>
+                <span style="font-size:0.8125rem;color:var(--text-3);flex-shrink:0">2024</span>
+              </div>
+              <p style="font-size:0.8125rem;color:var(--text-3);margin-top:4px">Internship · IT Support · Networking · Hardware</p>
+            </div>
+          </div>
+          <div style="margin-bottom:22px">
+            <p class="t-label" style="margin-bottom:14px;font-size:0.6875rem">Education</p>
+            <span style="font-size:0.9375rem;font-weight:600;color:var(--text-1)">BS Computer Engineering</span>
+            <p style="font-size:0.8125rem;color:var(--text-3);margin-top:4px">Cebu, Philippines</p>
+          </div>
+          <div>
+            <p class="t-label" style="margin-bottom:14px;font-size:0.6875rem">Core Skills</p>
+            <p style="font-size:0.875rem;color:var(--text-3);line-height:1.8">Angular · TypeScript · ASP.NET · SQL Server · DevExtreme · Bootstrap · Python · HTML/CSS · Git</p>
+          </div>
+        </div>
+        <div style="padding:0 32px 28px">
+          <a href="assets/Resume_Zach.pdf" download="Resume_Zach.pdf" class="btn-grad" style="width:100%;justify-content:center">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 8h14v2H5v-2z"/></svg>
+            Download CV (PDF)
+          </a>
+        </div>
+      </div>
+
+      <!-- Info cards -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:22px">
+          <p class="t-label" style="font-size:0.6875rem;margin-bottom:12px">Status</p>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <div class="glow-dot"></div>
+            <span style="font-weight:600;font-size:1rem;color:var(--text-1)">Open to Opportunities</span>
+          </div>
+          <p class="t-small">Full-time · Cebu City or Remote</p>
+        </div>
+
+        <div class="card" style="padding:22px">
+          <p class="t-label" style="font-size:0.6875rem;margin-bottom:14px">CV Includes</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div *ngFor="let item of ['Work Experience','Technical Skills','Education Credentials','Project Portfolio','Contact Details']"
+                 style="display:flex;align-items:center;gap:9px;font-size:0.9375rem;color:var(--text-2)">
+              <svg width="14" height="14" fill="var(--accent)" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              {{ item }}
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:22px">
+          <p class="t-label" style="font-size:0.6875rem;margin-bottom:14px">Connect</p>
+          <a href="mailto:bihagzach22@gmail.com" style="display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--text-2);font-size:0.9375rem;text-decoration:none;transition:color 0.2s;border-bottom:1px solid var(--border)" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-2)'">
+            <svg width="15" height="15" fill="var(--accent)" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            bihagzach22&#64;gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/zach-bihag-2a0166366/" target="_blank" style="display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--text-2);font-size:0.9375rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--accent-2)'" onmouseout="this.style.color='var(--text-2)'">
+            <svg width="15" height="15" fill="var(--accent-2)" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <p class="t-label" style="margin-bottom:8px">05 · Contact</p>
+      <h2 class="t-h2" style="text-align:center">Let's Work Together</h2>
+      <div class="section-divider" style="margin:14px auto 0"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:32px;align-items:start" class="contact-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a href="mailto:bihagzach22@gmail.com" class="card" style="padding:20px;display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--tag-bg);border:1px solid var(--tag-border);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="18" height="18" fill="var(--accent)" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <p class="t-label" style="font-size:0.625rem;margin-bottom:2px">EMAIL</p>
+            <p style="color:var(--text-1);font-size:0.9375rem">bihagzach22&#64;gmail.com</p>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/zach-bihag-2a0166366/" target="_blank" class="card" style="padding:20px;display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--tag2-bg);border:1px solid var(--tag2-border);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="18" height="18" fill="var(--accent-2)" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </div>
+          <div>
+            <p class="t-label" style="font-size:0.625rem;margin-bottom:2px">LINKEDIN</p>
+            <p style="color:var(--text-1);font-size:0.9375rem">zach-bihag-2a0166366</p>
+          </div>
+        </a>
+        <div class="card" style="padding:20px;display:flex;align-items:center;gap:14px">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--tag-bg);border:1px solid var(--tag-border);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="18" height="18" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <p class="t-label" style="font-size:0.625rem;margin-bottom:2px">LOCATION</p>
+            <p style="color:var(--text-1);font-size:0.9375rem">Cebu City, Philippines</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card contact-form-card" style="padding:32px">
+        <div *ngIf="contactStatus==='success'" style="margin-bottom:20px;padding:16px;border-radius:12px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#4ade80;font-size:0.9375rem">
+          ✓ Your email draft is ready to send. A local copy was saved in this browser.
+        </div>
+        <div *ngIf="contactStatus==='sending'" style="margin-bottom:20px;padding:16px;border-radius:12px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--accent);font-size:0.9375rem">
+          Preparing email draft...
+        </div>
+        <div *ngIf="contactStatus==='error'" style="margin-bottom:20px;padding:16px;border-radius:12px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171;font-size:0.9375rem">
+          ✗ Please fill in all fields and use a valid email address.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="contact-row">
+            <div>
+              <label class="t-label" style="display:block;font-size:0.6875rem;margin-bottom:8px">Name</label>
+              <input class="inp" type="text" placeholder="Your name" [(ngModel)]="contactForm.name">
+            </div>
+            <div>
+              <label class="t-label" style="display:block;font-size:0.6875rem;margin-bottom:8px">Email</label>
+              <input class="inp" type="email" placeholder="your@email.com" [(ngModel)]="contactForm.email">
+            </div>
+          </div>
+          <div>
+            <label class="t-label" style="display:block;font-size:0.6875rem;margin-bottom:8px">Message</label>
+            <textarea class="inp" rows="5" style="resize:none" placeholder="Tell me about your project or opportunity..." [(ngModel)]="contactForm.message"></textarea>
+          </div>
+          <button class="btn-grad" style="width:100%;justify-content:center" (click)="sendContact()" [disabled]="contactLoading">
+            <span *ngIf="!contactLoading">Send Message →</span>
+            <span *ngIf="contactLoading">Sending...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer style="background:var(--bg-1);border-top:1px solid var(--border);padding:28px 0">
+  <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+    <p class="t-mono" style="color:var(--text-3)">
+      &copy; 2026 <span style="color:var(--accent)">Zach Leander A. Bihag</span> · Built with Angular
+    </p>
+    <div style="display:flex;gap:24px">
+      <a href="mailto:bihagzach22@gmail.com" class="t-mono" style="color:var(--text-3);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-3)'">Email</a>
+      <a href="https://www.linkedin.com/in/zach-bihag-2a0166366/" target="_blank" class="t-mono" style="color:var(--text-3);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-3)'">LinkedIn</a>
+      <a href="assets/Resume_Zach.pdf" download class="t-mono" style="color:var(--text-3);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-3)'">Resume</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     SCROLL TO TOP + PROGRESS RING
+══════════════════════════════════════ -->
+<button class="scroll-top" [class.hidden]="!showScrollTop" (click)="scrollTop()" title="Back to top">
+  <svg class="ring-svg" viewBox="0 0 48 48">
+    <circle class="ring-track" cx="24" cy="24" r="20"/>
+    <circle class="ring-fill" cx="24" cy="24" r="20"
+            [attr.stroke-dasharray]="ringDash" stroke-dashoffset="0"/>
+  </svg>
+  <svg class="ring-icon" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z"/>
+  </svg>
+</button>
+
+
+<!-- ══════════════════════════════════════
+     RESPONSIVE STYLES
+══════════════════════════════════════ -->
+<style>
+  @media (min-width: 768px) {
+    .md-flex { display: flex !important; }
+    .hire-btn { display: inline-flex !important; }
+  }
+  @media (max-width: 767px) {
+    .ham-btn { display: block !important; }
+    .hire-btn { display: none !important; }
+    .hero-stats { display: none !important; }
+    .about-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .avatar-box { max-width: 100% !important; aspect-ratio: unset !important; height: 180px !important; }
+    .projects-grid { grid-template-columns: 1fr !important; }
+    .projects-grid-sm { grid-template-columns: 1fr 1fr !important; }
+    .cv-grid { grid-template-columns: 1fr !important; }
+    .contact-grid { grid-template-columns: 1fr !important; }
+    .contact-row { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 480px) {
+    .projects-grid-sm { grid-template-columns: 1fr !important; }
+  }
+</style>
